@@ -41,15 +41,20 @@ export default async function handler(req, res) {
         ? `${day.padStart(2, "0")}/${month.padStart(2, "0")}/${year}`
         : "-";
     };
-    const submittedAt = new Intl.DateTimeFormat("en-GB", {
+    const submittedParts = new Intl.DateTimeFormat("en-US", {
       timeZone: "Asia/Phnom_Penh",
       day: "2-digit",
       month: "2-digit",
       year: "numeric",
       hour: "2-digit",
       minute: "2-digit",
-      hour12: false,
-    }).format(new Date());
+      hour12: true,
+    }).formatToParts(new Date());
+    const submittedPart = (type) =>
+      submittedParts.find((part) => part.type === type)?.value || "";
+    const submittedAt =
+      `${submittedPart("day")}/${submittedPart("month")}/${submittedPart("year")}, ` +
+      `${submittedPart("hour")}:${submittedPart("minute")} ${submittedPart("dayPeriod")}`;
 
     const text =
       "📋 សំណើសុំច្បាប់\n\n" +
